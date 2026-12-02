@@ -14,30 +14,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Display Build Message
+      - name: Build Application
         run: echo "Building Employee Management API..."
-
-      - name: Check Python Version
-        run: python --version
 
   test:
     name: Test Job
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Display Test Message
-        run: echo "Running application tests..."
+    needs: build
 
-      - name: Check Test Environment
-        run: echo "Test environment is ready"
+    steps:
+      - name: Test Application
+        run: echo "Testing Employee Management API..."
 
   package:
     name: Package Job
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Display Package Message
-        run: echo "Packaging application..."
+    needs: test
 
-      - name: Package Completed
-        run: echo "Application packaging completed!"
+    steps:
+      - name: Package Application
+        run: echo "Packaging Employee Management API..."
