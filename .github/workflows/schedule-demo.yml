@@ -1,0 +1,28 @@
+
+name: Scheduled CI Check
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+
+  workflow_dispatch:
+
+jobs:
+  scheduled-check:
+    name: Daily Scheduled Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Scheduled Execution
+        run: |
+          echo "Scheduled CI check started"
+          echo "Current UTC time:"
+          date -u
+
+      - name: Complete Check
+        run: echo "Scheduled check completed successfully"
+
+
