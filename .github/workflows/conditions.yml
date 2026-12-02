@@ -1,0 +1,40 @@
+name: GitHub Conditions Demo
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+
+  build:
+    name: Build Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build Application
+        run: echo "Building Employee Management API..."
+
+  test:
+    name: Test Job
+    runs-on: ubuntu-latest
+
+    needs: build
+
+    steps:
+      - name: Run Tests
+        run: echo "Running application tests..."
+
+  deploy:
+    name: Deploy Job
+    runs-on: ubuntu-latest
+
+    needs: test
+
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Deploy Application
+        run: echo "Deploying application to production..."
