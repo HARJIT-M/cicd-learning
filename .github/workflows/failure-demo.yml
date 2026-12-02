@@ -1,0 +1,31 @@
+name: Failure Handling Demo
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+
+  failure-test:
+    name: Continue on Error Demo
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: First Step
+        run: echo "First step executed successfully"
+
+      - name: Simulate Failure
+        continue-on-error: true
+        run: |
+          echo "Simulating an error..."
+          exit 1
+
+      - name: Third Step
+        run: echo "Third step executed successfully"
+
+      - name: Final Step
+        run: echo "Workflow steps completed"
