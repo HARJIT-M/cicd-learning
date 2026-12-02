@@ -9,17 +9,6 @@ on:
 
 jobs:
 
-  name: Failure Handling Demo
-
-on:
-  push:
-    branches:
-      - main
-
-  workflow_dispatch:
-
-jobs:
-
   test-job:
     name: Test Failure Handling
     runs-on: ubuntu-latest
