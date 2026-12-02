@@ -9,23 +9,34 @@ on:
 
 jobs:
 
-  failure-test:
-    name: Continue on Error Demo
+  name: Failure Handling Demo
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+
+  test-job:
+    name: Test Failure Handling
     runs-on: ubuntu-latest
 
     steps:
 
       - name: First Step
-        run: echo "First step executed successfully"
+        run: echo "Starting test execution..."
 
-      - name: Simulate Failure
-        continue-on-error: true
+      - name: Simulate Test Failure
         run: |
-          echo "Simulating an error..."
+          echo "Running tests..."
           exit 1
 
-      - name: Third Step
-        run: echo "Third step executed successfully"
+      - name: Failure Notification
+        if: failure()
+        run: echo "ALERT: Application tests failed!"
 
-      - name: Final Step
-        run: echo "Workflow steps completed"
+      - name: Final Success Step
+        run: echo "This step should not execute."
