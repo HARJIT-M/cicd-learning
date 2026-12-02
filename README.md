@@ -11,3 +11,4 @@ Continuous Integration and Continuous Deployment.
 - Docker Integration
 - Deployment Automation
 
+Testing pull request triggers
