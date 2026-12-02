@@ -25,7 +25,7 @@ jobs:
 
       - name: Failure Notification
         if: failure()
-        run: echo "ALERT: Application tests failed!"
+        run: echo "ALERT:Application tests failed!"
 
       - name: Final Success Step
         run: echo "This step should not execute."
