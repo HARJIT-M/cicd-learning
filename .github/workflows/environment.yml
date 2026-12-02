@@ -1,0 +1,30 @@
+name: Environment Variables Demo
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+env:
+  APP_NAME: Employee Management API
+  ENVIRONMENT: development
+  PORT: 8000
+
+jobs:
+
+  display-config:
+    name: Display Application Configuration
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Display Application Name
+        run: echo "Application Name is $APP_NAME"
+
+      - name: Display Environment
+        run: echo "Running in $ENVIRONMENT environment"
+
+      - name: Display Port
+        run: echo "Application Port is $PORT"
