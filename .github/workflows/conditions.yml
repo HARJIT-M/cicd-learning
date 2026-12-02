@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Build Application
-        run: echo "Building Employee Management API..."
+        run: echo "Building application..."
 
   test:
     name: Test Job
@@ -25,16 +25,40 @@ jobs:
 
     steps:
       - name: Run Tests
-        run: echo "Running application tests..."
+        run: echo "Tests completed successfully."
 
-  deploy:
-    name: Deploy Job
+  success-demo:
+    name: Success Condition
     runs-on: ubuntu-latest
 
     needs: test
 
-    if: github.ref == 'refs/heads/main'
+    if: success()
 
     steps:
-      - name: Deploy Application
-        run: echo "Deploying application to production..."
+      - name: Display Success
+        run: echo "Previous required jobs succeeded!"
+
+  failure-demo:
+    name: Failure Condition
+    runs-on: ubuntu-latest
+
+    needs: test
+
+    if: failure()
+
+    steps:
+      - name: Display Failure
+        run: echo "A required job failed!"
+
+  always-demo:
+    name: Always Condition
+    runs-on: ubuntu-latest
+
+    needs: test
+
+    if: always()
+
+    steps:
+      - name: Display Completion
+        run: echo "This job runs regardless of the test result."
