@@ -28,3 +28,23 @@ jobs:
 
       - name: Display Port
         run: echo "Application Port is $PORT"
+
+  job-config:
+    name: Job and Step Environment Demo
+    runs-on: ubuntu-latest
+
+    env:
+      ENVIRONMENT: testing
+
+    steps:
+
+      - name: Display Job Variable
+        run: echo "Environment is $ENVIRONMENT"
+
+      - name: Override Variable at Step Level
+        env:
+          ENVIRONMENT: production
+        run: echo "Environment is $ENVIRONMENT"
+
+      - name: Check Job Variable Again
+        run: echo "Environment is $ENVIRONMENT"
