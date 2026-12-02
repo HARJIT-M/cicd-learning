@@ -9,23 +9,24 @@ on:
 
 jobs:
 
-  test-job:
-    name: Test Failure Handling
+  cleanup-demo:
+    name: Failure and Cleanup
     runs-on: ubuntu-latest
 
     steps:
 
-      - name: First Step
-        run: echo "Starting test execution..."
+      - name: Prepare Environment
+        run: echo "Preparing environment..."
 
-      - name: Simulate Test Failure
+      - name: Simulate Failure
         run: |
-          echo "Running tests..."
+          echo "Simulating application failure..."
           exit 1
 
       - name: Failure Notification
         if: failure()
-        run: echo "ALERT:Application tests failed!"
+        run: echo "Application failed. Collecting diagnostic information..."
 
-      - name: Final Success Step
-        run: echo "This step should not execute."
+      - name: Cleanup
+        if: always()
+        run: echo "Cleaning up temporary resources..."
