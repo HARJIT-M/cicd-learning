@@ -1,4 +1,4 @@
-name: Multi Job CI Pipeline
+name: Parallel CI Pipeline
 
 on:
   push:
@@ -10,29 +10,39 @@ on:
 jobs:
 
   build:
-    name: Build Job
+    name: Build Application
     runs-on: ubuntu-latest
 
     steps:
-      - name: Build Application
+      - name: Build
         run: echo "Building Employee Management API..."
 
-  test:
-    name: Test Job
+  unit-tests:
+    name: Unit Tests
     runs-on: ubuntu-latest
 
     needs: build
 
     steps:
-      - name: Test Application
-        run: echo "Testing Employee Management API..."
+      - name: Execute Unit Tests
+        run: echo "Running Unit Tests..."
 
-  package:
-    name: Package Job
+  api-tests:
+    name: API Tests
     runs-on: ubuntu-latest
 
-    needs: test
+    needs: build
 
     steps:
-      - name: Package Application
+      - name: Execute API Tests
+        run: echo "Running API Tests..."
+
+  package:
+    name: Package Application
+    runs-on: ubuntu-latest
+
+    needs: [unit-tests, api-tests]
+
+    steps:
+      - name: Package
         run: echo "Packaging Employee Management API..."
