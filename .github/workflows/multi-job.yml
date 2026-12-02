@@ -1,0 +1,43 @@
+name: Multi Job CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+
+  build:
+    name: Build Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Build Message
+        run: echo "Building Employee Management API..."
+
+      - name: Check Python Version
+        run: python --version
+
+  test:
+    name: Test Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Test Message
+        run: echo "Running application tests..."
+
+      - name: Check Test Environment
+        run: echo "Test environment is ready"
+
+  package:
+    name: Package Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Package Message
+        run: echo "Packaging application..."
+
+      - name: Package Completed
+        run: echo "Application packaging completed!"
