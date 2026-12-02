@@ -1,0 +1,29 @@
+
+name: CI Trigger Demonstration
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  trigger-check:
+    name: Check Workflow Trigger
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Trigger Information
+        run: |
+          echo "CI workflow executed successfully"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch or reference: $GITHUB_REF"
+          echo "Event: $GITHUB_EVENT_NAME"
