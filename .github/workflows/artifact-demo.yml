@@ -35,3 +35,24 @@ jobs:
           name: employee-api-build
           path: dist/
           retention-days: 7
+  
+  deploy:
+    name: Download and Inspect Artifact
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: employee-api-build
+          path: downloaded-artifact/
+
+      - name: Display Downloaded Files
+        run: ls -la downloaded-artifact/
+
+      - name: Read Build Information
+        run: |
+          cat downloaded-artifact/application.txt
+          cat downloaded-artifact/build-info.txt
+
