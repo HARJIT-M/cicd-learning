@@ -1,0 +1,83 @@
+
+name: Environment Deployment Demo
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate Build Output
+        run: |
+          mkdir -p dist
+          echo "Employee Management API" > dist/application.txt
+          echo "Version 1.0.0" > dist/version.txt
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: employee-api-environment-build
+          path: dist/
+
+  deploy-development:
+    name: Deploy to Development
+    runs-on: ubuntu-latest
+    needs: build
+    environment: development
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: employee-api-environment-build
+          path: dist/
+
+      - name: Simulate Development Deployment
+        run: |
+          echo "Deploying to DEVELOPMENT"
+          cat dist/version.txt
+
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: deploy-development
+    environment: staging
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: employee-api-environment-build
+          path: dist/
+
+      - name: Simulate Staging Deployment
+        run: |
+          echo "Deploying to STAGING"
+          cat dist/version.txt
+
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    environment: production
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: employee-api-environment-build
+          path: dist/
+
+      - name: Simulate Production Deployment
+        run: |
+          echo "Deploying to PRODUCTION"
+          cat dist/version.txt
+
+
