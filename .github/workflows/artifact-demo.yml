@@ -1,0 +1,37 @@
+
+name: GitHub Actions Artifact Demo
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Create Build Directory
+        run: mkdir -p dist
+
+      - name: Generate Build Files
+        run: |
+          echo "Employee Management API" > dist/application.txt
+          echo "Build completed successfully" > dist/build-info.txt
+          echo "Version: 1.0.0" >> dist/build-info.txt
+
+      - name: Display Build Files
+        run: ls -la dist
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: employee-api-build
+          path: dist/
+          retention-days: 7
